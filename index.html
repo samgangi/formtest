@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Geography Quiz</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 30px; background:#f4f4f4;}
+h1 { color: #2a5d84; }
+.question { margin-bottom: 20px; }
+.submit-btn { padding: 10px 20px; background: #2a5d84; color: white; border: none; cursor: pointer; }
+.submit-btn:hover { background: #1d3e5b; }
+#result { margin-top: 20px; font-weight: bold; color: #2a5d84; }
+</style>
+</head>
+<body>
+<h1>Geography Quiz</h1>
+
+<form name="geographyQuiz" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="computeAnswers()">
+<input type="hidden" name="form-name" value="geographyQuiz">
+<input type="hidden" name="q1" id="q1val">
+<input type="hidden" name="q2" id="q2val">
+<input type="hidden" name="q3" id="q3val">
+<input type="hidden" name="q4" id="q4val">
+<input type="hidden" name="q5" id="q5val">
+<input type="hidden" name="score" id="scoreval">
+
+<div class="question">
+<p>1. What is the capital of France?</p>
+<label><input type="radio" name="q1" value="Paris"> Paris</label><br>
+<label><input type="radio" name="q1" value="London"> London</label><br>
+<label><input type="radio" name="q1" value="Rome"> Rome</label>
+</div>
+
+<div class="question">
+<p>2. Which continent is Brazil in?</p>
+<label><input type="radio" name="q2" value="South America"> South America</label><br>
+<label><input type="radio" name="q2" value="Europe"> Europe</label><br>
+<label><input type="radio" name="q2" value="Asia"> Asia</label>
+</div>
+
+<div class="question">
+<p>3. Which country has the largest land area?</p>
+<label><input type="radio" name="q3" value="Russia"> Russia</label><br>
+<label><input type="radio" name="q3" value="Canada"> Canada</label><br>
+<label><input type="radio" name="q3" value="China"> China</label>
+</div>
+
+<div class="question">
+<p>4. What is the longest river in the world?</p>
+<label><input type="radio" name="q4" value="Nile"> Nile</label><br>
+<label><input type="radio" name="q4" value="Amazon"> Amazon</label><br>
+<label><input type="radio" name="q4" value="Yangtze"> Yangtze</label>
+</div>
+
+<div class="question">
+<p>5. Which country has the largest population?</p>
+<label><input type="radio" name="q5" value="China"> China</label><br>
+<label><input type="radio" name="q5" value="India"> India</label><br>
+<label><input type="radio" name="q5" value="USA"> USA</label>
+</div>
+
+<button type="submit" class="submit-btn">Submit Quiz</button>
+</form>
+
+<div id="result"></div>
+
+<script>
+const correctAnswers = {
+q1: "Paris",
+q2: "South America",
+q3: "Russia",
+q4: "Nile",
+q5: "China"
+};
+
+function computeAnswers() {
+let score = 0;
+for (let key in correctAnswers) {
+const answerEl = document.querySelector(`input[name="${key}"]:checked`);
+const val = answerEl ? answerEl.value : "";
+document.getElementById(key + "val").value = val; // hidden field for Netlify
+if (val === correctAnswers[key]) score++;
+}
+document.getElementById("scoreval").value = score;
+document.getElementById("result").innerText = `You scored ${score} out of 5!`;
+}
+</script>
+</body>
+</html>
